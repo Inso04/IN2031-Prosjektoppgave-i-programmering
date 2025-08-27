@@ -32,11 +32,11 @@ NUMBER: '-'?[0-9]+('.'[0-9]+)?;
 // Entry point
 program : (expression)* EOF;
 
-expression : multExpr ((PLUS | MINUS) multExpr)*; # expression definisjon, plus/minus har lavere presedens
-multExpr : negExpr (TIMES negExpr)*; # definerer multiplikasjon
-negExpr : NEG negExpr | element; # definerer negasjon
-element : NUMBER                # # definerer mulige elementer
+expression : multExpr ((PLUS | MINUS) multExpr)*; // expression definisjon, plus/minus har lavere presedens
+multExpr : negExpr (TIMES negExpr)*; // definerer multiplikasjon
+negExpr : NEG negExpr | element; // definerer negasjon
+element : NUMBER                // definerer mulige elementer
   | LPAREN expression RPAREN; 
 
-point : POINT LPAREN expression COMMA expression RPAREN; # grammatikk for point
-range : RANDOM LSQUARE expression COMMA expression RSQUARE; # grammatikk for range
+point : POINT LPAREN expression COMMA expression RPAREN; // grammatikk for point
+range : RANDOM LSQUARE expression COMMA expression RSQUARE; // grammatikk for range
