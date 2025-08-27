@@ -30,7 +30,7 @@ POINT   : 'point';
 NUMBER: '-'?[0-9]+('.'[0-9]+)?;
 
 // Entry point
-program : (expression)* EOF;
+program : (expression)* EOF; // 0 eller flere expression til END OF FILE
 
 expression : multExpr ((PLUS | MINUS) multExpr)*; // expression definisjon, plus/minus har lavere presedens
 multExpr : negExpr (TIMES negExpr)*; // definerer multiplikasjon
