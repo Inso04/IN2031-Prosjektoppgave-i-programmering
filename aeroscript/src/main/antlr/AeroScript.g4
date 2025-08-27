@@ -36,7 +36,9 @@ expression : multExpr ((PLUS | MINUS) multExpr)*; // expression definisjon, plus
 multExpr : negExpr (TIMES negExpr)*; // definerer multiplikasjon
 negExpr : NEG negExpr | element; // definerer negasjon
 element : NUMBER                // definerer mulige elementer
-  | LPAREN expression RPAREN; 
+  | LPAREN expression RPAREN
+  | point
+  | range; 
 
 point : POINT LPAREN expression COMMA expression RPAREN; // grammatikk for point
 range : RANDOM LSQUARE expression COMMA expression RSQUARE; // grammatikk for range
