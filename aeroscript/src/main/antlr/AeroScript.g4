@@ -32,10 +32,11 @@ NUMBER: '-'?[0-9]+('.'[0-9]+)?;
 // Entry point
 program : (expression)* EOF;
 
-expression : 'ex'/* Insert expressions */; # expression definisjon, plus/minus har lavere presedens
-multExpr : ; # definerer multiplikasjon
-negExpr : ; # definerer negasjon
-element : ; # definerer mulige elementer
+expression : multExpr ((PLUS | MINUS) multExpr)*; # expression definisjon, plus/minus har lavere presedens
+multExpr : negExpr (TIMES negExpr)*; # definerer multiplikasjon
+negExpr : NEG negExpr | element; # definerer negasjon
+element : NUMBER                # # definerer mulige elementer
+  | LPAREN expression RPAREN; 
 
 point : 'p'/* Insert point */; # grammatikk for point
 range : 'r'/* Insert range */; # grammatikk for range
