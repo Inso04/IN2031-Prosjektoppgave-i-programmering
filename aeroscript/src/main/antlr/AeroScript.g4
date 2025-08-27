@@ -42,3 +42,9 @@ element : NUMBER                // definerer mulige elementer
 
 point : POINT LPAREN expression COMMA expression RPAREN; // grammatikk for point
 range : RANDOM LSQUARE expression COMMA expression RSQUARE; // grammatikk for range
+
+/* 
+point og range hadde orginalt ett tegn 'p'/'r' før kommentaren "Insert point/range",
+men i expression.aero så bruker de ikke bokstaven men det står "random".
+Derfor har jeg valgt å fjerne tegnene og heller skrive ut slik grammatikken for point og range er.
+*/
