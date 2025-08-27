@@ -38,5 +38,5 @@ negExpr : NEG negExpr | element; # definerer negasjon
 element : NUMBER                # # definerer mulige elementer
   | LPAREN expression RPAREN; 
 
-point : 'p'/* Insert point */; # grammatikk for point
-range : 'r'/* Insert range */; # grammatikk for range
+point : POINT LPAREN expression COMMA expression RPAREN; # grammatikk for point
+range : RANDOM LSQUARE expression COMMA expression RSQUARE; # grammatikk for range
