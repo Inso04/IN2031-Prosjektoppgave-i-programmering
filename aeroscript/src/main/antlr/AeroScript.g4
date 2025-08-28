@@ -34,7 +34,7 @@ program : (expression)* EOF; // 0 eller flere expression til END OF FILE
 
 expression : NEG expression                    // -- expr
 	| expression (PLUS|MINUS|TIMES) expression   // expr +|-|*| expr
-	| RANDOM range                               // ref til range
+	| RANDOM (range)?                            // ref til range
 	| POINT point                                // ref til point
 	| NUMBER                                     // NUM
 	| LPAREN expression RPAREN                   // (expr)
