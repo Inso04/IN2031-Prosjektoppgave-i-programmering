@@ -33,12 +33,13 @@ NUMBER: '-'?[0-9]+('.'[0-9]+)?;
 program : (expression)* EOF; // 0 eller flere expression til END OF FILE
 
 expression : NEG expression                    // -- expr
-	| expression (PLUS|MINUS|TIMES) expression   // expr +|-|*| expr
+	| expression (PLUS|MINUS|TIMES) expression   // expr +|-|* expr
 	| RANDOM (range)?                            // ref til range
 	| POINT point                                // ref til point
 	| NUMBER                                     // NUM
 	| LPAREN expression RPAREN                   // (expr)
 	;
+// kan gjøre treet penere i ANTLR Lab ved å legge til en ekstra expression for simpel matte: NUM +|-|* NUM
 
 point : LPAREN expression COMMA expression RPAREN; // (NUM, NUM)
 range : LSQUARE expression COMMA expression RSQUARE; // [NUM, NUM]
