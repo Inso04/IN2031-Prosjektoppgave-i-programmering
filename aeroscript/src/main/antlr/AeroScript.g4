@@ -32,16 +32,16 @@ NUMBER: '-'?[0-9]+('.'[0-9]+)?;
 // Entry point
 program : (expression)* EOF; // 0 eller flere expression til END OF FILE
 
-expression : multExpr ((PLUS | MINUS) multExpr)*; // expression definisjon, plus/minus har lavere presedens
-multExpr : negExpr (TIMES negExpr)*; // definerer multiplikasjon
-negExpr : NEG negExpr | element; // definerer negasjon
-element : NUMBER                // definerer mulige elementer
-  | LPAREN expression RPAREN
-  | point
-  | range; 
+expression : NEG expression                    // -- expr
+	| expression (PLUS|MINUS|TIMES) expression   // expr +|-|*| expr
+	| RANDOM range                               // ref til range
+	| POINT point                                // ref til point
+	| NUMBER                                     // NUM
+	| LPAREN expression RPAREN                   // (expr)
+	;
 
-point : POINT LPAREN expression COMMA expression RPAREN; // grammatikk for point
-range : RANDOM LSQUARE expression COMMA expression RSQUARE; // grammatikk for range
+point : POINT LPAREN expression COMMA expression RPAREN; // (NUM, NUM)
+range : RANDOM LSQUARE expression COMMA expression RSQUARE; // [NUM, NUM]
 
 /* 
 point og range hadde orginalt ett tegn 'p'/'r' før kommentaren "Insert point/range",
