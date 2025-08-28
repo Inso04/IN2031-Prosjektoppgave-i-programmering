@@ -40,8 +40,9 @@ expression : NEG expression                    // -- expr
 	| LPAREN expression RPAREN                   // (expr)
 	;
 
-point : POINT LPAREN expression COMMA expression RPAREN; // (NUM, NUM)
-range : RANDOM LSQUARE expression COMMA expression RSQUARE; // [NUM, NUM]
+point : LPAREN expression COMMA expression RPAREN; // (NUM, NUM)
+range : LSQUARE expression COMMA expression RSQUARE; // [NUM, NUM]
+// kan egentlig endre expression til NUMBER ^, men jeg følger oblig1handout
 
 /* 
 point og range hadde orginalt ett tegn 'p'/'r' før kommentaren "Insert point/range",
