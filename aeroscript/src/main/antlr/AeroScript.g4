@@ -32,17 +32,17 @@ NUMBER: '-'?[0-9]+('.'[0-9]+)?;
 // Entry point
 program : (expression)* EOF; // 0 eller flere expression til END OF FILE
 
-expression : NEG expression                    // -- expr
-	| expression (PLUS|MINUS|TIMES) expression   // expr +|-|* expr
+expression : NEG num1=expression                    // -- expr
+	| num1=expression (PLUS|MINUS|TIMES) num2=expression   // expr +|-|* expr
 	| RANDOM (range)?                            // ref til range
 	| POINT point                                // ref til point
 	| NUMBER                                     // NUM
-	| LPAREN expression RPAREN                   // (expr)
+	| LPAREN num1=expression RPAREN              // (expr)
 	;
 // kan gjøre treet penere i ANTLR Lab ved å legge til en ekstra expression for simpel matte: NUM +|-|* NUM
 
-point : LPAREN expression COMMA expression RPAREN; // (NUM, NUM)
-range : LSQUARE expression COMMA expression RSQUARE; // [NUM, NUM]
+point : LPAREN num1=expression COMMA num2=expression RPAREN; // (NUM, NUM)
+range : LSQUARE num1=expression COMMA num2=expression RSQUARE; // [NUM, NUM]
 // kan egentlig endre expression til NUMBER ^, men jeg følger oblig1handout
 
 /* 
