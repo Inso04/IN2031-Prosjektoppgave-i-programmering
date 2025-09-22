@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="no.uio.aeroscript.runtime.InterpreterTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-09-12T09:36:45.444Z" hostname="IfIs-Mac-mini.local" time="0.046">
+  <properties/>
+  <testcase name="visitProgram()" classname="no.uio.aeroscript.runtime.InterpreterTest" time="0.012"/>
+  <testcase name="getPosition()" classname="no.uio.aeroscript.runtime.InterpreterTest" time="0.0"/>
+  <testcase name="visitExpression()" classname="no.uio.aeroscript.runtime.InterpreterTest" time="0.026"/>
+  <testcase name="getFirstExecution()" classname="no.uio.aeroscript.runtime.InterpreterTest" time="0.001"/>
+  <testcase name="getBatteryLevel()" classname="no.uio.aeroscript.runtime.InterpreterTest" time="0.001"/>
+  <testcase name="getDistanceTravelled()" classname="no.uio.aeroscript.runtime.InterpreterTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
