@@ -27,10 +27,30 @@ RANDOM  : 'random';
 POINT   : 'point';
 
 // Keywords
-NUMBER: '-'?[0-9]+('.'[0-9]+)?;
+ID: [a-zA-Z_]+; // Allow underscore in ID
+NUMBER: [0-9]+('.'[0-9]+)?;
 
-// Entry point
-program : (expression)* EOF; // 0 eller flere expression til END OF FILE
+/// Entry point
+program : (execution)+ ; // 0 eller flere expression til END OF FILE
+// Det er ikke skrevet EOF??
+
+execution : '->'? ID LCURL (statement)* RCURL ('->' ID)?;
+
+statement : action;
+
+action : (acDock 
+	| acMove 
+	| acTurn 
+	| acAscend 
+	| asDecend) ('for' expression 'seconds' 
+	| 'at speed' expression)?
+	;
+
+acDock : 'return to base';
+acMove : 'move' ('to' 'point' point | 'by' NUMBER);
+acTurn : 'turn' ('right' | 'left')? 'by' expression;
+acAscend : 'ascend by' expression;
+asDecend : 'descend by' expression | 'descend to ground';
 
 expression : NEG num1=expression                    // -- expr
 	| num1=expression (PLUS|MINUS|TIMES) num2=expression   // expr +|-|* expr
@@ -39,6 +59,18 @@ expression : NEG num1=expression                    // -- expr
 	| NUMBER                                     // NUM
 	| LPAREN num1=expression RPAREN              // (expr)
 	;
+
+
+//expression : NEG expression #NegExp
+//            | left = expression TIMES right = expression #TimesExp
+//            | left = expression PLUS right = expression #PlusExp
+//            | left = expression MINUS right = expression #MinusExp
+//            | NUMBER #NumExp
+//            | RANDOM (range)? #RangeExp
+//            | POINT point #PointExp
+//            | LPAREN expression RPAREN #ParentExp
+//            ;
+//
 // kan gjøre treet penere i ANTLR Lab ved å legge til en ekstra expression for simpel matte: NUM +|-|* NUM
 
 point : LPAREN num1=expression COMMA num2=expression RPAREN; // (NUM, NUM)
