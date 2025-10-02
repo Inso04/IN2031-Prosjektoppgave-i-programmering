@@ -18,7 +18,20 @@ public class AscendAction extends Statement {
         System.out.println("Ascending by " + delta_z);
 
 
+        heap.put("battery", (Float)heap.get("battery") - calcBatteryUsage(delta_z));
+        //TODO: Change name to something unlikely
         heap.put("z", (Float)heap.get("z") + delta_z); 
         // TODO: update altitude in runtime state
+    }
+
+
+    private Float calcBatteryUsage(Float z) { 
+
+        Float time = 0f;
+        Float speed = 0f;
+        if(heap.containsKey("time")) { time = (Float)heap.get("time"); }
+        if(heap.containsKey("speed")) { speed = (Float)heap.get("speed"); }
+        
+        return z * 0.6f + time * 0.1f + speed * 1;
     }
 }
