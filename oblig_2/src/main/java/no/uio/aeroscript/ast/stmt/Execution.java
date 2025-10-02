@@ -1,4 +1,6 @@
 package no.uio.aeroscript.ast.stmt;
+import java.util.List;
+
 
 import java.util.List;
 
@@ -19,4 +21,14 @@ public class Execution {
   public boolean isStart() { return isStart; }
   public String getNextExecution() { return nextExecution; }
   public List<Statement> getStatements() { return statements; }
+
+
+  public String execute() {
+    for(int i = 0; i < statements.size(); i++) {
+        statements.get(i).execute();
+    }
+    
+    return nextExecution;
+  }
+
 }
