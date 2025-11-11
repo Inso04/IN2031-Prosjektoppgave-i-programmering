@@ -1,5 +1,15 @@
 package no.uio.aeroscript.runtime;
 
+import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
+import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.expr.*;
+import no.uio.aeroscript.ast.stmt.*;
+import no.uio.aeroscript.type.*;
+
+import no.uio.aeroscript.error.*;
+
+
+
 public class TypeChecker extends AeroScriptBaseVisitor<Object> {
     private AeroScriptParser.ProgramContext ctx;
 
@@ -17,12 +27,11 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
         visitPogram(ctx);
     }
 
-    @Override
     public Object visitPogram(AeroScriptParser.ProgramContext ctx) {
-        if(ctx == null) retun null;
+        if(ctx == null) return null;
 
         for (AeroScriptParser.ExecutionContext ectx : ctx.execution()) {
-            visit(ectx);
+            visitExecution(ectx);
         }
 
         return null;
@@ -31,16 +40,18 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
     @Override
     public Object visitExecution(AeroScriptParser.ExecutionContext ctx) {
         for(AeroScriptParser.StatementContext sctx : ctx.statement()) {
-            visit(sctx);
+            visitStatement(sctx);
         }
 
-        return null
+        return null;
     }
 
     @Override
     public Object visitStatement(AeroScriptParser.StatementContext ctx) {
         if(ctx.action() != null) return visitAction(ctx.action());
         else if(ctx.reaction() != null) return visitReaction(ctx.reaction());
+
+        return null;
     }
 
     @Override
@@ -57,16 +68,14 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
             }
         }
         else {
-            switch(ctx) {
-                case AeroScriptParser.AcTurnContext a -> {
-                    if(visitExpression(a.expression) != Type.NUM) throw new TypeError("Expected number type in 'turn by' statement");
-                }
-                case AeroScriptParser.AcAscendContext a -> {
-                    if(visitExpression(a.expression) != Type.NUM) throw new TypeError("Expected number type in 'ascend by' statement");
-                }
-                case AeroScriptParser.AcDescendeContext a -> {
-                    if(visitExpression(a.expression) != Type.NUM) throw new TypeError("Expected number type in 'descend by' statement");
-                }
+            if(ctx.acTurn() != null && visitExpression(ctx.acTurn().expression()) != Type.NUM) {
+                throw new TypeError("Expected number type in 'turn by' statement");
+            }
+            if(ctx.acAscend() != null && visitExpression(ctx.acAscend().expression()) != Type.NUM) {
+                throw new TypeError("Expected number type in 'ascend by' statement");
+            }
+            if(ctx.acDecend() != null && visitExpression(ctx.acDecend().expression()) != Type.NUM) {
+                throw new TypeError("Expected number type in 'descend by' statement");
             }
         }
         if(ctx.timeExp != null && visitExpression(ctx.timeExp) != Type.NUM) throw new TypeError("Expected number type in 'for ... seconds' statement");
@@ -75,9 +84,8 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
         return null;
     }
 
-    @Override
     public Object visitExpression(AeroScriptParser.ExpressionContext ctx) {
-        switch(ctx) {
+        return switch(ctx) {
             case AeroScriptParser.PlusExpContext pex -> visitPlusExp(pex);
             case AeroScriptParser.MinusExpContext pex -> visitMinusExp(pex);
             case AeroScriptParser.TimesExpContext pex -> visitTimesExp(pex);
@@ -87,13 +95,13 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
             case AeroScriptParser.RangeExpContext pex -> visitRangeExp(pex);
             case AeroScriptParser.PointExpContext pex -> visitPointExp(pex);
             default -> Type.NUM;
-        }
+        };
     }
 
     @Override
     public Object visitPlusExp(AeroScriptParser.PlusExpContext ctx) {
-        Type left = visit(ctx.left());
-        Type right = visit(ctx.right());
+        Type left = (Type)visitExpression(ctx.left);
+        Type right = (Type)visitExpression(ctx.right);
 
         if(left == Type.RANGE || right == Type.RANGE) throw new TypeError("'" + left.toString() + " + " + right.toString() + "' is not defined");
         else if(left == Type.POINT || right == Type.POINT) {
@@ -105,8 +113,8 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitMinusExp(AeroScriptParser.MinusExpContext ctx) {
-        Type left = visit(ctx.left());
-        Type right = visit(ctx.right());
+        Type left = (Type)visitExpression(ctx.left);
+        Type right = (Type)visitExpression(ctx.right);
 
         if(left == Type.RANGE || right == Type.RANGE) throw new TypeError("'" + left.toString() + " - " + right.toString() + "' is not defined");
         else if(left == Type.POINT || right == Type.POINT) {
@@ -118,8 +126,8 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitTimesExp(AeroScriptParser.TimesExpContext ctx) {
-        Type left = visit(ctx.left());
-        Type right = visit(ctx.right());
+        Type left = (Type)visitExpression(ctx.left);
+        Type right = (Type)visitExpression(ctx.right);
 
         if(left == Type.RANGE || right == Type.RANGE) throw new TypeError("'" + left.toString() + " * " + right.toString() + "' is not defined");
         else if(left == Type.POINT || right == Type.POINT) {
@@ -131,37 +139,37 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitNegExp(AeroScriptParser.NegExpContext ctx) {
-        Type exp = visit(ctx.expression);
+        Type exp = (Type)visitExpression(ctx.expression());
 
-        if(exp == Type.RANGE) throw new TypeError("'--" + exp.toString() "' is not defined");
+        if(exp == Type.RANGE) { throw new TypeError("'--" + exp.toString() + "' is not defined"); }
         else return exp;
     }
 
     @Override
     public Object visitParentExp(AeroScriptParser.ParentExpContext ctx) {
-        return visit(ctx.expression());
+        return visitExpression(ctx.expression());
     }
 
-    @Overide
+    @Override
     public Object visitNumExp(AeroScriptParser.NumExpContext ctx) {
         return Type.NUM;
     }
 
     @Override
     public Object visitPointExp(AeroScriptParser.PointExpContext ctx) {
-        return visit(ctx.point());
+        return visitPoint(ctx.point());
     }
 
     @Override
     public Object visitRangeExp(AeroScriptParser.RangeExpContext ctx) {
-        if(ctx.range() != null) visit(ctx.range());
+        if(ctx.range() != null) visitRange(ctx.range());
         return Type.NUM;
     }
 
     @Override
     public Object visitPoint(AeroScriptParser.PointContext ctx) {
-        Type left = visit(ctx.left());
-        Type right = visit(ctx.right());
+        Type left = (Type)visitExpression(ctx.left);
+        Type right = (Type)visitExpression(ctx.right);
 
         if(left != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + "as 1st paramater for point construction, but got " + left.toString());
         else if(right != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + "as 2nd paramater for point construction, but got " + right.toString());
@@ -170,8 +178,8 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitRange(AeroScriptParser.RangeContext ctx) {
-        Type left = visit(ctx.left());
-        Type right = visit(ctx.right());
+        Type left = (Type)visitExpression(ctx.left);
+        Type right = (Type)visitExpression(ctx.right);
 
         if(left != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + "as 1st paramater for range construction, but got " + left.toString());
         else if(right != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + "as 2nd paramater for range construction, but got " + right.toString());
@@ -180,6 +188,6 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitReaction(AeroScriptParser.ReactionContext ctx) {
-        return null
+        return null;
     }
 }

@@ -6,6 +6,7 @@ import no.uio.aeroscript.ast.expr.*;
 import no.uio.aeroscript.ast.stmt.*;
 import no.uio.aeroscript.type.*;
 
+
 import java.util.*;
 
 /* For now, let us just ignore interrupts, will need to build
@@ -99,7 +100,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             stmts.add(stmt);
         }
 
-        return new Execution(name, is`Start, nextExecution, stmts);
+        return new Execution(name, isStart, nextExecution, stmts);
     }
 
     @Override
@@ -126,7 +127,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             return new DockAction();
         }
 
-        // ---- Move ----if (ctx.acMove() != null) {
+        // ---- Move ----
+        if (ctx.acMove() != null) {
             AeroScriptParser.AcMoveContext mctx = ctx.acMove();
             if (mctx.point() != null) {
                 Expression x = visitExpression(mctx.point().left);

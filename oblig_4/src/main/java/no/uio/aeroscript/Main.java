@@ -22,6 +22,8 @@ import no.uio.aeroscript.runtime.RuntimeState;
 import no.uio.aeroscript.type.Memory;
 import no.uio.aeroscript.type.Point;
 
+import no.uio.aeroscript.runtime.*;
+
 public class Main {
     public static void main(String[] args) {
         System.setProperty("org.jline.terminal.dumb", "true");
@@ -78,6 +80,10 @@ public class Main {
                 CommonTokenStream tokens = new CommonTokenStream(lexer);
                 AeroScriptParser parser = new AeroScriptParser(tokens);
                 AeroScriptParser.ProgramContext programContext = parser.program();
+
+                //Oblig 4
+                TypeChecker typechecker = new TypeChecker(programContext);
+                typechecker.check();
 
                 Interpreter interpreter = new Interpreter(heap, statements);
                 RuntimeState runtimeState = new RuntimeState(initialPosition, batteryLevel, heap);

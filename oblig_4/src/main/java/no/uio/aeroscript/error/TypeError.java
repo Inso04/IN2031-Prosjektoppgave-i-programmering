@@ -1,4 +1,4 @@
-package no.uio.aeroscript.error
+package no.uio.aeroscript.error;
 
 
 public class TypeError extends RuntimeException {
