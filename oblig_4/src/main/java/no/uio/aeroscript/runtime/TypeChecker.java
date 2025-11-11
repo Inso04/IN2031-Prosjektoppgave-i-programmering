@@ -55,10 +55,6 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
             if(mctx.point() != null) {
                 if(visitPoint(mctx.point()) != Type.POINT) throw new TypeError("Expected point type in 'move to' statement");
             }
-            else if(mctx.NUMBER() != null) {
-                if(visitNumber(mctx.number()) != Type.NUM) throw new TypeError("Expected number in type 'move by' statement");
-            }
-
         }
         else {
             switch(ctx) {
@@ -137,7 +133,7 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
     public Object visitNegExp(AeroScriptParser.NegExpContext ctx) {
         Type exp = visit(ctx.expression);
 
-        if(exp == Type.RANGE) throw new TypeError("'" + exp.toString() "' is not defined");
+        if(exp == Type.RANGE) throw new TypeError("'--" + exp.toString() "' is not defined");
         else return exp;
     }
 
@@ -158,7 +154,8 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitRangeExp(AeroScriptParser.RangeExpContext ctx) {
-        return visit(ctx.range());
+        if(ctx.range() != null) visit(ctx.range());
+        return Type.NUM;
     }
 
     @Override
@@ -179,5 +176,10 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
         if(left != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + "as 1st paramater for range construction, but got " + left.toString());
         else if(right != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + "as 2nd paramater for range construction, but got " + right.toString());
         else return Type.RANGE;
+    }
+
+    @Override
+    public Object visitReaction(AeroScriptParser.ReactionContext ctx) {
+        return null
     }
 }
