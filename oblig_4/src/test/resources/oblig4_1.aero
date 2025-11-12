@@ -1,0 +1,27 @@
+TakeOffLand {
+	ascend by 20
+	on low battery -> EmergencyLanding
+	move to point (50, 20 )
+} -> ScanArea
+
+ScanArea {
+	move to point (100, 100) at speed 25
+	on low battery -> EmergencyLanding
+} -> EndMission
+
+TakeOff {
+	ascend by 20
+	on low battery -> EmergencyLanding
+	move to point (30, 20)
+} -> Explore
+
+Explore {
+	move to point (random[0, 15], random[0, random]) at speed 10
+	on low battery -> EmergencyLanding
+	on message [end_tour] -> ReturnToBase
+}
+
+EndMission { return to base }
+
+ReturnToBase { return to base }
+EmergencyLanding { descend to ground }

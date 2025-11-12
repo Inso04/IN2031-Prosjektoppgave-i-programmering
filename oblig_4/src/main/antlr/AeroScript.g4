@@ -33,6 +33,8 @@ POINT   : 'point';
 ID: [a-zA-Z_]+; // Allow underscore in ID
 NUMBER: [0-9]+('.'[0-9]+)?;
 
+
+
 /// Entry point
 program : (execution)+ ; // 0 eller flere expression til END OF FILE?
 
@@ -44,9 +46,9 @@ statement : action | reaction; // Oblig 3 extention
 // Oblig 3 extention
 reaction : 'on' event '->' ID;
 
-event : 'obstacle'
-    | 'low battery'
-    | 'message' LSQUARE ID RSQUARE
+event : obstacle = 'obstacle'
+    | low_battery = 'low battery'
+    | message = 'message' LSQUARE ID RSQUARE
     ;
 // Oblig 3 extention
 
@@ -61,18 +63,18 @@ action : (acDock
 	;
 
 acDock : 'return to base';
-acMove : 'move' ('to' 'point' point | 'by' NUMBER);
+acMove : 'move' (to = 'to' 'point' point | by = 'by' number = NUMBER);
 acTurn : 'turn' ('right' | 'left')? 'by' expression;
 acAscend : 'ascend by' expression;
-acDecend : 'descend by' expression | 'descend to ground';
+acDecend : 'descend by' expression | toGround = 'descend to ground';
 
 
-expression : NEG expression #NegExp
-            | left = expression TIMES right = expression #TimesExp
-            | left = expression PLUS right = expression #PlusExp
-            | left = expression MINUS right = expression #MinusExp
-            | NUMBER #NumExp
-            | RANDOM (range)? #RangeExp
+expression : op = NEG expression #NegExp
+            | left = expression op = TIMES right = expression #TimesExp
+            | left = expression op = PLUS right = expression #PlusExp
+            | left = expression op = MINUS right = expression #MinusExp
+            | op = NUMBER #NumExp
+            | op = RANDOM (range)? #RangeExp
             | POINT point #PointExp
             | LPAREN expression RPAREN #ParentExp
             ;
