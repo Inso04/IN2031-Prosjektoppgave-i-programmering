@@ -240,9 +240,16 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
     @Override
     public Expression visitRangeExp(AeroScriptParser.RangeExpContext ctx){
-        Expression left = visitExpression(ctx.range().left);
-        Expression right = visitExpression(ctx.range().right);
-        return new RangeExpression(left, right);
+        if(ctx.range() != null) {
+            Expression left = visitExpression(ctx.range().left);
+            Expression right = visitExpression(ctx.range().right);
+            return new RangeExpression(left, right);
+        }
+        else {
+            Expression left = new NumberExpression((float) 0);
+            Expression right = new NumberExpression((float) 1);
+            return new RangeExpression(left, right);
+        }
     }
 
     // helper methods

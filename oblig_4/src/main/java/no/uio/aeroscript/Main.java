@@ -82,6 +82,7 @@ public class Main {
                 AeroScriptParser.ProgramContext programContext = parser.program();
 
                 //Oblig 4
+
                 TypeChecker typechecker = new TypeChecker(programContext);
                 typechecker.check();
 

@@ -87,20 +87,6 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
     }
 
     public Object visitExpression(AeroScriptParser.ExpressionContext ctx) {
-        /*
-        if(ctx.plusExp() != null) return visitPlusExp(ctx.plusExp());
-        if(ctx.minusExp() != null) return visitMinusExp(ctx.minusExp());
-        if(ctx.timesExp() != null) return visitTimesExp(ctx.timesExp());
-        if(ctx.negExp() != null) return visitNegExp(ctx.negExp());
-        if(ctx.parentExp() != null) return visitParentExp(ctx.parentExp());
-        if(ctx.numExp() != null) return Type.NUM;
-        if(ctx.rangeExp() != null) return visitRangeExp(ctx.rangeExp());
-        if(ctx.pointExp() != null) return visitPointExp(ctx.pointExp());
-        if(ctx.plusExp() != null) return visitPLusExp;
-
-        return Type.NUM;*/
-
-
         Object out = switch(ctx) {
             case AeroScriptParser.PlusExpContext pex -> visitPlusExp(pex);
             case AeroScriptParser.MinusExpContext pex -> visitMinusExp(pex);
@@ -113,7 +99,6 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
             default -> Type.NUM;
         };
 
-        System.out.println(((Type)out).toString());
         return (Type)out;
     }
 
@@ -186,9 +171,7 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
     @Override
     public Object visitRangeExp(AeroScriptParser.RangeExpContext ctx) {
         if(ctx.range() != null) { visitRange(ctx.range()); }
-        else {
-            System.out.println("it's null");
-        }
+
         return Type.NUM;
     }
 
@@ -198,8 +181,6 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
         Type left = (Type)visitExpression(ctx.left);
         Type right = (Type)visitExpression(ctx.right);
 
-        if(left == null) { System.out.println("whuhuhuh"); }
-
         if(left != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + " as 1st paramater for point construction, but got " + left.toString());
         else if(right != Type.NUM) throw new TypeError("Expected " + (Type.NUM).toString() + " as 2nd paramater for point construction, but got " + right.toString());
         else return Type.POINT;
@@ -207,13 +188,7 @@ public class TypeChecker extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Object visitRange(AeroScriptParser.RangeContext ctx) {
-        if(ctx == null) { throw new TypeError("WHAT THE FUCK"); }
-        try{
-            Object t = ctx.left;
-        } catch(Exception e) {
-            throw new TypeError("okay ctx is not null, but .left cannot be accessed");
-        }
-        if(ctx.left == null || ctx.right == null) { throw new TypeError("Range construction takes to arguments (argument1, argument2)"); }
+        if(ctx.left == null || ctx.right == null) { throw new TypeError("Range construction takes two arguments (argument1, argument2)"); }
         Type left = (Type)visitExpression(ctx.expression(0));
         Type right = (Type)visitExpression(ctx.expression(1));
 
